@@ -63,6 +63,7 @@
          Glossary
       </button>
       <button class="gbtn gbtn-green" onclick="G.start()">Start →</button>
+      <span id="intro-end-wrap" style="display:none"><button class="gbtn" id="intro-continue-end" onclick="G.confirmEnd()">Continue to end →</button></span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
       <details style="font-size:13px;color:var(--text2);cursor:pointer;text-align:center">
@@ -164,7 +165,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;height:100%">
       <!-- Controls -->
       <div style="padding:18px;border-right:0.5px solid var(--fa-line);display:flex;flex-direction:column;gap:14px;overflow-y:auto">
-        <div style="font-size:14px;font-weight:500;color:var(--fa-ink)">Choose your weapons</div>
+        <div style="font-size:14px;font-weight:500;color:var(--text)">Choose your weapons</div>
 
         <div class="d-section">
           <div class="d-label">Decline button style</div>
@@ -287,10 +288,10 @@
     <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:12px"> Achievements </div>
     <div id="win-achievements"></div>
   </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-    <button class="gbtn gbtn-green" id="win-play-again">Play again</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-bottom:12px">
+    <button class="gbtn" id="win-play-again">Play again</button>
     <button class="gbtn gbtn-glossary" onclick="Glossary.show()"> Pattern glossary </button>
-    <button class="gbtn" onclick="setScr('designer');initDesigner()"> Try designer mode → </button>
+    <button class="gbtn gbtn-green" id="win-to-designer" onclick="G.openDesigner()">Create your own →</button>
   </div>
 </div>
 
@@ -300,8 +301,24 @@
     <div class="gameover-panel">
       <div style="font-size:36px">🎨</div>
       <div style="font-size:26px;font-weight:500;color:var(--text)">Your design, scored</div>
-      <div style="font-size:15px;color:#fff;line-height:1.6" id="df-verdict"></div>
-      <button class="gbtn gbtn-green" onclick="document.getElementById('designer-finish').style.display='none'; G.setScr('intro')">Back to home</button>
+      <div class="df-verdict" id="df-verdict"></div>
+      <div class="gameover-btns">
+        <button class="gbtn" onclick="G.playAgain()">Play again</button>
+        <button class="gbtn gbtn-green" onclick="G.confirmEnd()">Continue to end →</button>
+      </div>
+      <button class="gameover-edit" onclick="document.getElementById('designer-finish').style.display='none'">← Keep editing my design</button>
+    </div>
+  </div>
+
+  <!-- END-GAME CONFIRM OVERLAY -->
+  <div class="end-confirm-overlay" id="end-confirm" style="display:none" onclick="G.cancelEnd(event)">
+    <div class="end-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="end-confirm-title">
+      <div class="end-confirm-title" id="end-confirm-title">Are you sure you want to end the game?</div>
+      <div class="end-confirm-text">You won't be able to come back to the game after this. You'll be taken to the final survey.</div>
+      <div class="end-confirm-btns">
+        <button class="gbtn" onclick="G.cancelEnd()">No, go back</button>
+        <button class="gbtn gbtn-green" id="end-confirm-yes" onclick="G.goToPostSurvey()">Yes, end the game</button>
+      </div>
     </div>
   </div>
 

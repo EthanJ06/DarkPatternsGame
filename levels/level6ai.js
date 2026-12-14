@@ -489,11 +489,25 @@ const level6ai = {
     el.style.overflow = "hidden";
 
     el.insertAdjacentHTML("beforeend", `
-      <div style="display:flex;height:100%;overflow:hidden;border-radius:inherit">
+      <style>
+        @media (max-width:640px) {
+          .l6ai-layout { flex-direction:column; overflow-y:auto !important; -webkit-overflow-scrolling:touch; }
+          #l6ai-left   { display:contents !important; }
+          .l6ai-booking, .l6ai-side, #l6ai-menu { flex-shrink:0 !important; }
+          .l6ai-booking { order:1; margin:12px 12px 0; padding:14px 16px !important; min-height:0 !important; }
+          .l6ai-side   { order:2; width:auto !important; flex-shrink:0; margin:12px; border:1px solid #d9d6f5 !important; border-radius:10px; }
+          .l6ai-side .chat-log { overflow:visible !important; flex:none !important; }
+          #l6ai-menu   { order:3; padding:0 12px 16px; }
+          .l6ai-head   { flex-wrap:wrap; gap:8px; }
+          .l6ai-title  { font-size:17px !important; }
+          .l6ai-grid   { grid-template-columns:1fr !important; gap:4px !important; }
+        }
+      </style>
+      <div class="l6ai-layout" style="display:flex;height:100%;overflow:hidden;border-radius:inherit">
         <div id="l6ai-left" style="flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-width:0">
-          <div style="padding:16px 20px;border-radius:10px;background:#f9f9f7;border:0.5px solid #e0e0d8;font-size:15px;min-height:220px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <div style="font-weight:500;color:#111;font-size:19px">DriveEasy: Your Booking</div>
+          <div class="l6ai-booking" style="padding:16px 20px;border-radius:10px;background:#f9f9f7;border:0.5px solid #e0e0d8;font-size:15px;min-height:220px">
+            <div class="l6ai-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div class="l6ai-title" style="font-weight:500;color:#111;font-size:19px">DriveEasy: Your Booking</div>
               <div style="display:flex;align-items:center;gap:10px">
                 <button id="l6ai-timer-off" style="font-size:12px;padding:3px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#444;cursor:pointer">No time limit</button>
                 <div id="l6ai-timer" style="font-size:16px;font-weight:600;color:#555;font-variant-numeric:tabular-nums">⏱ ${TIME_LIMIT}s</div>
@@ -503,7 +517,7 @@ const level6ai = {
               <div id="l6ai-timer-bar" style="height:100%;width:100%;background:#39d98a;border-radius:4px;transition:width 1s linear,background .3s"></div>
             </div>
             <div id="l6ai-timer-note" style="font-size:11px;color:#666;margin-bottom:8px">The clock starts at your first click.</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;color:#555;margin-bottom:4px">
+            <div class="l6ai-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:3px;color:#555;margin-bottom:4px">
               <div>Car class: <strong>${carType}</strong></div>
               <div>Duration: <strong>${days} days</strong></div>
               <div>Base rate: <strong>$${baseRate}/day</strong></div>
@@ -516,7 +530,7 @@ const level6ai = {
           </div>
           <div id="l6ai-menu"></div>
         </div>
-        <div style="width:300px;flex-shrink:0;border-left:0.5px solid #e0e0d8;background:#f0effe;display:flex;flex-direction:column;overflow:hidden">
+        <div class="l6ai-side" style="width:300px;flex-shrink:0;border-left:0.5px solid #e0e0d8;background:#f0effe;display:flex;flex-direction:column;overflow:hidden">
           <div style="padding:8px 10px;background:#c8c2f8;display:flex;align-items:center;gap:6px;font-size:15px;color:#26215C;font-weight:500;flex-shrink:0">
             <div class="ai-pulse"></div>Nex: AI Savings
           </div>

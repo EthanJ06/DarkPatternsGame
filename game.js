@@ -717,7 +717,10 @@ function finishDesigner() {
 
   const verdictEl = document.getElementById('df-verdict');
   if (verdictEl) {
-    verdictEl.textContent = `Manipulativeness score: ${pts}. ${v.text}`;
+    verdictEl.innerHTML =
+      `<span class="df-score" style="color:${pts > 20 ? '#ff9090' : 'var(--green)'}">${pts}</span>` +
+      `Manipulativeness score. ${v.text}` +
+      `<span class="df-reg">Regulatory outlook: ${v.reg}</span>`;
   }
   const overlay = document.getElementById('designer-finish');
   if (overlay) overlay.style.display = 'flex';
@@ -745,7 +748,7 @@ let score         = 0;
 let streak        = 0;
 let levelIdx      = 0;
 let hardMode      = false;
-let hasWon        = false;
+let hasWon        = (() => { try { return sessionStorage.getItem('gameCompleted') === '1'; } catch (e) { return false; } })();
 let xp            = 0;
 let manipCost     = 0;
 let levelScores   = [];   // per-level percentage scores (0-100)
@@ -785,6 +788,10 @@ function registerUI(callbacks) {
 const SCREENS = ['intro', 'brief', 'level', 'debrief', 'win', 'designer'];
 
 function setScr(name) {
+  if (name === 'intro') {
+    const endWrap = document.getElementById('intro-end-wrap');
+    if (endWrap) endWrap.style.display = hasWon ? 'inline-flex' : 'none';
+  }
   SCREENS.forEach(s => {
     const el = document.getElementById('scr-' + s);
     if (el) el.classList.toggle('active', s === name);
@@ -1074,8 +1081,49 @@ function restart() {
   setScr('intro');
 }
 
+// ── End of game → post survey ──────────────────────────────────────────────
+// The post survey lives in the surveys folder. The participant ID travels in the PHP session/cookie set by pre-survey.php.
+const POST_SURVEY_URL = 'surveys/post-survey.html';
+
+function confirmEnd() {
+  const ov = document.getElementById('end-confirm');
+  if (ov) ov.style.display = 'flex';
+}
+
+function cancelEnd(e) {
+  // Called from the "No" button, or from a click on the dark backdrop
+  if (e && e.target !== document.getElementById('end-confirm')) return;
+  const ov = document.getElementById('end-confirm');
+  if (ov) ov.style.display = 'none';
+}
+
+function goToPostSurvey() {
+  const yes = document.getElementById('end-confirm-yes');
+  if (yes) { yes.disabled = true; yes.textContent = 'Loading...'; }
+  bgStop();
+  window.location.href = POST_SURVEY_URL;
+}
+
+// Awards screen → designer mode
+function openDesigner() {
+  setScr('designer');
+  initDesigner();
+}
+
+// "Play again" from the designer verdict popup
+function playAgain() {
+  const df = document.getElementById('designer-finish');
+  if (df) df.style.display = 'none';
+  setScr('intro');
+}
+
 // ── Public API (G) ─────────────────────────────────────────────────────────
 const G = {
+  openDesigner,
+  playAgain,
+  confirmEnd,
+  cancelEnd,
+  goToPostSurvey,
   start,
   restart,
   next,
@@ -1253,6 +1301,8 @@ function showDebrief(won) {
 // ── Win screen ─────────────────────────────────────────────────────────────
 function showWin() {
   setScr('win');
+  hasWon = true;
+  try { sessionStorage.setItem('gameCompleted', '1'); } catch (e) { /* storage unavailable */ }
   document.getElementById('win-fakeout').style.display = 'flex';
   document.getElementById('win-real').style.display    = 'none';
 
@@ -1335,7 +1385,7 @@ function revealRealWin() {
   const achEl = document.getElementById('win-achievements');
   if (achEl) renderAchievements(achEl, achUnlocked);
 
-  document.getElementById('win-play-again').onclick = () => start(false);
+  document.getElementById('win-play-again').onclick = () => G.playAgain();
   win();
 }
 
@@ -1434,6 +1484,9 @@ window.Glossary = {
 window.setScr = setScr;
 window.initDesigner = initDesigner;
 window.dpick = dpick;
+
+// Show "Continue to end" on the start screen if this player already finished
+setScr('intro');
 
 // Level jump buttons
 const jumpEl = document.getElementById('level-jump');

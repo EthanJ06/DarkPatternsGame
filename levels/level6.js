@@ -382,9 +382,18 @@ const level6 = {
 
     el.innerHTML = "";
     el.insertAdjacentHTML("beforeend", `
-      <div style="padding:16px 20px;border-radius:10px;background:#f9f9f7;border:0.5px solid #e0e0d8;font-size:15px;margin-bottom:14px;min-height:195px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <div style="font-weight:500;color:#111;font-size:19px">DriveEasy: Your Booking</div>
+      <style>
+        .l6-booking { flex-shrink:0; }
+        @media (max-width:640px) {
+          .l6-booking { padding:14px 16px !important; min-height:0 !important; }
+          .l6-head    { flex-wrap:wrap; gap:8px; }
+          .l6-title   { font-size:17px !important; }
+          .l6-grid    { grid-template-columns:1fr !important; gap:4px !important; }
+        }
+      </style>
+      <div class="l6-booking" style="padding:16px 20px;border-radius:10px;background:#f9f9f7;border:0.5px solid #e0e0d8;font-size:15px;margin-bottom:14px;min-height:195px">
+        <div class="l6-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="l6-title" style="font-weight:500;color:#111;font-size:19px">DriveEasy: Your Booking</div>
           <div style="display:flex;align-items:center;gap:10px">
             <button id="l6-timer-off" style="font-size:12px;padding:3px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#444;cursor:pointer">No time limit</button>
             <div id="l6-timer" style="font-size:16px;font-weight:600;color:#555;font-variant-numeric:tabular-nums">⏱ ${TIME_LIMIT}s</div>
@@ -394,7 +403,7 @@ const level6 = {
           <div id="l6-timer-bar" style="height:100%;width:100%;background:#39d98a;border-radius:4px;transition:width 1s linear,background .3s"></div>
         </div>
         <div id="l6-timer-note" style="font-size:11px;color:#666;margin-bottom:8px">The clock starts when you open your first menu.</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#555;margin-bottom:8px">
+        <div class="l6-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#555;margin-bottom:8px">
           <div>Car class: <strong>${carType}</strong></div>
           <div>Duration: <strong>${days} days</strong></div>
           <div>Base rate: <strong>$${baseRate}/day</strong></div>

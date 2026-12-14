@@ -491,6 +491,23 @@ background: var(--bg2);
   min-height: 0;
 }
 
+/* ── DESIGNER VERDICT POPUP ── */
+.gameover-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 250; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.gameover-panel   { background: var(--bg2); border: 1px solid var(--border2); border-radius: 16px; padding: 28px; max-width: 480px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.df-verdict       { font-size: 15px; color: var(--text-soft); line-height: 1.6; }
+.df-verdict .df-score { font-size: 34px; font-weight: 600; display: block; margin-bottom: 4px; }
+.df-verdict .df-reg   { display: block; font-size: 13px; color: var(--text3); margin-top: 8px; }
+.gameover-btns    { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+.gameover-edit    { background: none; border: none; color: var(--text3); font-size: 13px; cursor: pointer; font-family: inherit; text-decoration: underline; }
+.gameover-edit:hover { color: var(--text2); }
+
+/* ── END-GAME CONFIRM ── */
+.end-confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.end-confirm-panel   { background: var(--bg2); border: 1px solid var(--border2); border-radius: 16px; padding: 28px; max-width: 460px; width: 100%; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.end-confirm-title   { font-size: 20px; font-weight: 500; color: var(--text); }
+.end-confirm-text    { font-size: 15px; color: var(--text-soft); line-height: 1.6; }
+.end-confirm-btns    { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+
 /* ── RESPONSIVE BREAKPOINTS ── */
 /* Most type/spacing already scales fluidly via clamp() above. These
    breakpoints handle layout shape changes that clamp() can't express. */
@@ -513,7 +530,54 @@ background: var(--bg2);
 }
 
 @media (max-width: 420px) {
-  .hud { flex-direction: column; align-items: flex-start; }
-  .hud > div { width: 100%; justify-content: space-between; }
   .cart-item, .plan-card, .offer-card { flex-wrap: wrap; }
 }
+
+/* ── PHONE LAYOUT ── */
+@media (max-width: 640px) {
+  /* Top bar: one compact row instead of two */
+  .hud { flex-wrap: nowrap; padding: 8px 10px; gap: 6px; }
+  .hud > div { gap: 6px !important; flex-wrap: nowrap !important; min-width: 0; }
+  .hud-lvl { font-size: 13px; white-space: nowrap; }
+  .hud .gbtn-info { font-size: 12px !important; padding: 4px 9px !important; }
+  .score-pill, .streak-pill { font-size: 12px; padding: 3px 9px; white-space: nowrap; }
+  #h-hint-btn { font-size: 13px; padding: 4px 6px; white-space: nowrap; }
+  .hard-badge { font-size: 9px; padding: 1px 5px; margin-left: 3px; }
+  #h-info-bar { padding: 8px 12px !important; }
+
+  /* More room for the level itself */
+  .fake-app { margin: 8px; padding: 14px; }
+  .dots { padding: 8px 0; gap: 5px; }
+  .dot { width: 8px; height: 8px; }
+
+  /* Debrief: keep the two header buttons side by side */
+  .db-sticky { gap: 10px; padding: 10px 12px; }
+  .db-sticky .btn-row { flex-direction: row; gap: 8px; width: 100%; }
+  .db-sticky .btn-row .gbtn { flex: 1; justify-content: center; padding: 10px 12px; font-size: 15px; }
+  .debrief-wrap { padding: 12px; gap: 14px; }
+
+  /* Win / awards screen */
+  .win-scr { padding: 24px 14px; }
+
+  /* Designer mode: one column (choices, then preview, score and verdict button) */
+  #scr-designer .hud-goal { display: none; }
+  #scr-designer > div:last-child {
+    display: flex !important; flex-direction: column; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
+  }
+  #scr-designer > div:last-child > div { height: auto !important; overflow: visible !important; flex-shrink: 0; }
+  #scr-designer > div:last-child > div:first-child { border-right: none !important; border-bottom: 1px solid var(--border); }
+  .d-opt { font-size: 14px; padding: 10px 12px; }
+
+  /* Popups */
+  .gameover-panel, .end-confirm-panel { padding: 22px 18px; }
+}
+/* Start screen: stay centred, but scroll instead of clipping the top when content is taller than the window */
+#scr-intro { justify-content: flex-start !important; overflow-y: auto; }
+#scr-intro > :first-child { margin-top: auto; }
+#scr-intro > :last-child  { margin-bottom: auto; }
+
+/* Designer: make the selected choice stand out on the dark panel */
+.d-opt.selected { background: var(--purple-light); color: #1a1533; border-color: transparent; font-weight: 500; }
+
+/* Scorecard rows: keep long level names left-aligned when they wrap */
+.receipt-row > span:first-child { text-align: left; }

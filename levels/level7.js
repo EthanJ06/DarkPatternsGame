@@ -100,6 +100,25 @@ const STYLES = `
   .l7-pdp-meta{font-size:15px;color:#555;display:flex;flex-direction:column;gap:6px}
   .l7-pdp-meta span{display:flex;gap:7px;align-items:center}
   .l7-pdp .l7-atc{padding:13px 20px;font-size:18px}
+  @media (max-width:640px){
+    .l7-nav{flex-wrap:wrap;padding:10px 12px;gap:10px}
+    .l7-logo{font-size:19px}
+    .l7-searchrow{order:3;flex-basis:100%}
+    .l7-cartbtn{margin-left:auto;height:40px;padding:0 12px;font-size:15px}
+    .l7-searchbox input,.l7-sbtn{height:40px}
+    .l7-delivery{padding:0 12px 8px;font-size:13px}
+    .l7-subnav{padding:8px 12px;gap:16px}
+    .l7-section{padding:16px 14px}
+    .l7-row{gap:14px}
+    .l7-product{padding:14px;gap:12px}
+    .l7-pimg{width:72px;height:72px;font-size:30px;border-radius:12px}
+    .l7-ptitle{font-size:16px}
+    .l7-pprice{font-size:18px}
+    .l7-product .l7-atc{padding:9px 16px;font-size:15px}
+    .l7-pdp-top{flex-direction:column;align-items:stretch}
+    .l7-pdp-img{width:100%;height:120px}
+    .l7-cart{padding:14px}
+  }
 `;
 
 function injectStyles() {

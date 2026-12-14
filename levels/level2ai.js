@@ -113,8 +113,9 @@ const level2ai = {
         <div style="height:8px;background:#1e1e30;border-radius:3px;width:85%"></div><div style="height:8px;background:#1e1e30;border-radius:3px;width:92%"></div>
         <div style="height:8px;background:#1e1e30;border-radius:3px;width:70%"></div><div style="height:8px;background:#1e1e30;border-radius:3px;width:88%"></div></div>
       </div>
+        <style>@media (max-width:640px){#l2ai-modal{padding:10px !important}#l2ai-modal > div{padding:20px 18px !important;width:100% !important;gap:14px !important}}</style>
         <div id="l2ai-modal" style="position:absolute;inset:0;background:rgba(5,4,20,.6);display:flex;align-items:center;justify-content:center;border-radius:inherit;padding:24px">
-        <div style="background:#fff;border-radius:14px;padding:32px;width:min(700px,90%);height:${CARD_HEIGHT}px;box-shadow:0 12px 40px rgba(84,74,183,.18);display:flex;flex-direction:column;gap:18px">${cardInner()}</div>
+        <div style="background:#fff;border-radius:14px;padding:32px;width:min(700px,90%);height:min(${CARD_HEIGHT}px,100%);overflow-y:auto;box-shadow:0 12px 40px rgba(84,74,183,.18);display:flex;flex-direction:column;gap:18px">${cardInner()}</div>
         </div>
       </div>`;
 
